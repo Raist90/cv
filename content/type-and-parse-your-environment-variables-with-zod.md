@@ -1,7 +1,7 @@
 ---
 title: "Type and parse your environment variables with Zod"
 date: "2023-03-19"
-tags: "coding, next, typescript, zod"
+tags: "next, typescript, zod"
 description: "If you ever worked with environment variables in a TypeScript project, you probably know that it can be a bit of a pain to handle them."
 alt: "Type and parse your environment variables with Zod"
 ---
@@ -33,6 +33,7 @@ This is where **Zod** comes in. Zod is a *TypeScript-first schema declaration an
 ### Create your ENV schema
 
 You can start by installing Zod with this command:
+
 ```bash
 npm install zod
 ```
@@ -84,8 +85,10 @@ const url = ENV.APP_URL
 ```
 
 A couple of things to note:
+
 - now you get autocomplete suggestions when using the `ENV` object
 - type of `url` is correctly inferred as `string`
 
 ### Conclusions
+
 Typing and parsing env variables with Zod can be really useful and it's quite easy, but that's only one reason why Zod is an awesome library. There are a lot more cool things you can do with it, so make sure to check this blog often because I'm going to write about it more in the future.

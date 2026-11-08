@@ -1,7 +1,7 @@
 ---
 title: "My workflow"
 date: "2025-07-09"
-tags: "coding, neovim, zellij, alacritty"
+tags: "neovim, zellij, alacritty"
 description: "About the tools I use to code daily and how I set them up."
 alt: ""
 ---
@@ -30,7 +30,7 @@ And again Linux is **fun**. I want this word in bold because I think work should
 
 ### I use Neovim btw
 
-This is not a surprise for anyone who knows me, I use Neovim as my main text editor. 
+This is not a surprise for anyone who knows me, I use Neovim as my main text editor.
 
 Is it the best editor? I don't know, I don't care. Probably not actually! But sure it's a beast.
 

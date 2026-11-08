@@ -9,13 +9,15 @@ const { data: navigation } = await useAsyncData("navigation", () => {
 
 <template>
   <main>
-    <div class="w-full lg:max-w-2xl mx-auto py-12 px-4 lg:px-0 space-y-12">
+    <div class="pb-12">
       <Header
         v-if="navigation?.links"
         :links="navigation.links"
       />
 
-      <slot />
+      <div class="px-4 lg:px-0">
+        <slot />
+      </div>
     </div>
 
     <Footer />

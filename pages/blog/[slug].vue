@@ -14,7 +14,7 @@ const { t } = await useTranslation(locale as Locale);
 </script>
 
 <template>
-  <article class="space-y-8">
+  <article class="lg:max-w-2xl mx-auto space-y-8 mt-12">
     <header
       v-if="post"
       class="space-y-2"

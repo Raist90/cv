@@ -6,13 +6,13 @@ const { t } = await useTranslation(locale as Locale);
 </script>
 
 <template>
-  <div class="border border-yellow-500/50 bg-yellow-500/10 p-4 mb-8 space-y-1 rounded-lg">
+  <div class="border border-amber-200 p-4 mb-8 space-y-1 text-xs">
     <h4
-      class="font-bold text-amber-200"
+      class="text-sm font-semibold uppdercase text-amber-200"
       v-text="t('misc.warning')"
     />
 
-    <div class="text-sm text-zinc-300">
+    <div class="text-zinc-300">
       <slot />
     </div>
   </div>

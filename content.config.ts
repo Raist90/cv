@@ -8,7 +8,7 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string(),
         date: z.string(),
-        tags: z.array(z.string()),
+        tags: z.string(),
         alt: z.string(),
       }),
     }),

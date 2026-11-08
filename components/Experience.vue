@@ -4,57 +4,40 @@ import type { Experience } from "~/composables/useExperiences";
 type Props = {
   experience: Experience;
 };
-defineProps<Props>();
+const props = defineProps<Props>();
+
+const fromToDate = computed(() => [props.experience.startDate.split("-")[0], props.experience.endDate.split("-")[0]].join(" - "));
 </script>
 
 <template>
   <article
-    class="w-full bg-stone-900 px-5 pb-5 pt-4 bg-linear-to-r from-stone-900 to-stone-800 rounded-xl border border-stone-700"
+    class="flex flex-col lg:flex-row gap-x-8 gap-y-4 w-full py-2 px-4 place-self-end"
   >
-    <h3>
-      <span v-text="`${experience.role}, `" />
-      <span
-        class="text-blue-300"
+    <header class="space-y-1 text-base/tight lg:text-end shrink-0 flex-2/12">
+      <h3
+        class="uppercase"
         v-text="experience.name"
       />
-    </h3>
-
-    <hr class="mt-2 mb-4 border-zinc-700" />
-
-    <div class="flex gap-x-1 items-center mb-2 text-xs">
       <p
-        class="text-zinc-300"
-        v-text="experience.startDate"
+        class="text-xs text-zinc-300"
+        v-text="fromToDate"
       />
+    </header>
 
-      <span
-        aria-hidden
-        v-text="'-'"
-      />
-
+    <div>
       <p
-        :class="[experience.endDate === 'Present' ? 'font-bold text-blue-300' : 'text-zinc-300']"
-        v-text="experience.endDate"
+        class="text-sm"
+        v-text="experience.description"
       />
+
+      <ul class="text-xs space-y-1 mt-2">
+        <li
+          v-for="(item, index) in experience.achievements"
+          :key="index"
+        >
+          <span v-text="item" />
+        </li>
+      </ul>
     </div>
-
-    <p
-      class="text-sm"
-      v-text="experience.description"
-    />
-
-    <ul class="text-xs space-y-1 mt-2">
-      <li
-        v-for="(item, index) in experience.achievements"
-        :key="index"
-        class="list-none"
-      >
-        <span
-          class="text-green-500"
-          v-text="'&check; '"
-        />
-        <span v-text="item" />
-      </li>
-    </ul>
   </article>
 </template>

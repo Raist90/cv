@@ -9,15 +9,16 @@ defineProps<Props>();
 </script>
 
 <template>
-  <nav class="border border-stone-700 py-2 px-4 uppercase font-bold sticky top-2.5 bg-stone-950/80 z-10 backdrop-blur-md">
-    <ul class="flex gap-x-8 justify-center">
+  <nav class="w-full mx-auto border-b border-zinc-700 py-2 px-4 lg:px-0 font-bold sticky top-0 bg-zinc-950/80 z-100 backdrop-blur-md">
+    <ul class="flex items-center lg:w-10/12 mx-auto gap-x-3 uppercase">
       <li
         v-for="link in links"
         :key="link.href"
         class="list-none"
       >
         <NuxtLink
-          class="hover:underline hover:underline-offset-2"
+          class="hover:underline hover:underline-offset-2 block"
+          :class="{ 'lowercase text-xs': link.href === '/' }"
           :to="link.href"
         >
           {{ link.label }}

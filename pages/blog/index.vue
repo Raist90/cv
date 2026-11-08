@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import PostCard from "~/components/PostCard.vue";
+import PostCard from "~/components/PostCard/index.vue";
 import PostList from "~/components/PostList.vue";
+import Section from "~/components/Section.vue";
 import { usePosts } from "~/composables/usePosts";
 import { type Locale, useTranslation } from "~/composables/useTranslation";
 
@@ -11,12 +12,16 @@ const { t } = await useTranslation(locale as Locale);
 </script>
 
 <template>
-  <PostList
+  <Section
+    class="lg:w-10/12 mx-auto mt-12"
     :title="t('blog.allPosts')"
-    :posts
   >
-    <template #post="{ post }">
-      <PostCard :post />
-    </template>
-  </PostList>
+    <PostList
+      :posts
+    >
+      <template #post="{ post }">
+        <PostCard :post />
+      </template>
+    </PostList>
+  </Section>
 </template>

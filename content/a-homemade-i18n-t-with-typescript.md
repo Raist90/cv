@@ -1,7 +1,7 @@
 ---
 title: "A simple i18n t function with TypeScript"
 date: "2025-06-10"
-tags: "coding, typescript, i18n"
+tags: "typescript, i18n"
 description: "Simple guide about creating a custom i18n t function with just TypeScript and some json files."
 alt: "A simple i18n t function with TypeScript"
 ---
@@ -34,6 +34,7 @@ You can render the translation by simply doing:
 ```typescript
 const translation = t('hello.world')
 ```
+
 And you also get a nice autocompletion in your IDE with all the different translations available! THAT is precisely what I wanted to achieve with my function too. Again, I decided not to use any library or framework, I didn't actually needed everything else then the **t** function from i18n. Couldn't bother to mantain a whole library just for that, especially for a personal project.
 
 ### The execution
@@ -54,7 +55,7 @@ type TranslationKey<T extends object> = {
 
 That seems a bit complex, let's try to break it down. The first thing I want to say is that I hate ternary operators, but I guess it is what it is since seems to be the only way to achieve this kind of stuff in Typescript.
 
-Anyway, the type **TranslationKey** takes an object **T** which is basically your translation object. One thing worth noting is that all of this won't work without a generic type. That could be because if you specify a type for it then you also need to specify the exact literal type of the key you want to use. That means you can't set **T\[K\]** as a generic string and so on. 
+Anyway, the type **TranslationKey** takes an object **T** which is basically your translation object. One thing worth noting is that all of this won't work without a generic type. That could be because if you specify a type for it then you also need to specify the exact literal type of the key you want to use. That means you can't set **T\[K\]** as a generic string and so on.
 
 Now let's analyze the second line. **\[K in keyof T\]** is a mapped type that iterates over all the keys of the object **T**. For each key **K**, we check if it is a string. If it is, we proceed to the next step, else we return never. We do this because we want to filter out any non-string keys, since we are only interested in string keys for our translations. You could argue that it's not possible to use non-string keys in json files but Typescript doesn't know that our **T** is coming from a json file, so we need to be explicit about it. Else we will get an error when doing **${K}.${TranslationKey<T\[K\]>}** as it expects **K** to be a string but it could be anything else. Remember we want to leverage recursion here, so if we find a string we need to return it:
 
