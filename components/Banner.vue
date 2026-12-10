@@ -21,7 +21,7 @@ const { t } = await useTranslation(locale as Locale);
     </figure>
 
     <p
-      class="col-start-2 row-start-1 mb-[5px] flex items-center gap-[9px] self-end text-[10px] font-bold uppercase leading-[1.4] tracking-[.13em] text-cyan-300 before:block before:h-px before:w-[18px] before:shrink-0 before:bg-cyan-300 before:shadow-[0_0_10px_rgba(103,232,249,.38)] before:content-[''] md:col-start-1 md:row-start-1 md:mb-2 md:text-[10.5px]"
+      class="col-start-2 row-start-1 mb-[5px] flex items-center gap-[9px] self-end text-[11px] font-bold uppercase leading-[1.4] tracking-[.12em] text-cyan-300 before:block before:h-px before:w-[18px] before:shrink-0 before:bg-cyan-300 before:shadow-[0_0_10px_rgba(103,232,249,.38)] before:content-[''] md:col-start-1 md:row-start-1 md:mb-2"
       v-text="t('banner.authorRole')"
     />
 
@@ -34,7 +34,7 @@ const { t } = await useTranslation(locale as Locale);
       class="col-span-2 row-start-3 mt-[18px] md:col-span-1 md:col-start-1 md:row-start-3 md:mt-[22px] md:flex md:flex-col"
     >
       <p
-        class="m-0 max-w-[60ch] text-[.82rem] leading-[1.7] text-zinc-300 md:text-[.85rem]"
+        class="m-0 max-w-[60ch] text-sm leading-[1.7] text-zinc-300 md:text-[.9rem]"
         v-text="t('banner.authorDescription')"
       />
 
@@ -43,22 +43,22 @@ const { t } = await useTranslation(locale as Locale);
       >
         <div class="pt-[9px]">
           <dt
-            class="mb-[3px] text-[9px] font-bold uppercase tracking-[.14em] text-zinc-400"
+            class="mb-[3px] text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400"
             v-text="t('banner.languagesLabel')"
           />
           <dd
-            class="m-0 text-[11px] leading-normal text-zinc-300 md:text-[11.5px]"
+            class="m-0 text-[12px] leading-normal text-zinc-300 md:text-[12.5px]"
             v-text="t('banner.languages')"
           />
         </div>
 
         <div class="pt-[9px]">
           <dt
-            class="mb-[3px] text-[9px] font-bold uppercase tracking-[.14em] text-zinc-400"
+            class="mb-[3px] text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400"
             v-text="t('banner.stackLabel')"
           />
           <dd
-            class="m-0 text-[11px] leading-normal text-zinc-300 md:text-[11.5px]"
+            class="m-0 text-[12px] leading-normal text-zinc-300 md:text-[12.5px]"
             v-text="t('banner.stack')"
           />
         </div>

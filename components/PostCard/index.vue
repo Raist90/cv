@@ -16,7 +16,7 @@ const meta = computed(() => ({
 <template>
   <NuxtLink
     :aria-labelledby="post.id"
-    class="group flex h-full flex-col border border-zinc-700 p-3.5 transition-colors hover:border-cyan-300/45 hover:bg-zinc-900/60"
+    class="group flex h-full flex-col border border-zinc-700 p-4 transition-colors hover:border-cyan-300/45 hover:bg-zinc-900/60"
     :to="`/blog${post.path}`"
   >
     <PostCardMetadata
@@ -28,11 +28,11 @@ const meta = computed(() => ({
     <div class="space-y-1.5">
       <h3
         :id="post.id"
-        class="text-[13px] font-bold uppercase leading-[1.3]"
+        class="text-[15px] font-bold uppercase leading-[1.3]"
         v-text="post.title"
       />
       <p
-        class="text-[10.5px] leading-[1.65] text-zinc-400"
+        class="text-[12.5px] leading-[1.65] text-zinc-300"
         v-text="post.description"
       />
     </div>

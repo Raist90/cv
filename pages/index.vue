@@ -24,7 +24,7 @@ const { t } = await useTranslation(locale as Locale);
 
 <template>
   <div class="space-y-12">
-    <div class="relative overflow-hidden border-b border-zinc-700 py-10 md:py-14">
+    <div class="relative overflow-hidden border-b-0 border-zinc-700 py-10 md:border-b md:py-14">
       <img
         :src="banner"
         alt=""
@@ -56,7 +56,7 @@ const { t } = await useTranslation(locale as Locale);
     >
       <template #aside>
         <NuxtLink
-          class="ml-auto text-[10px] uppercase tracking-[.1em] text-zinc-400 transition-colors hover:text-cyan-300 focus-visible:underline focus-visible:underline-offset-2"
+          class="ml-auto text-[11px] uppercase tracking-[.08em] text-zinc-400 transition-colors hover:text-cyan-300 focus-visible:underline focus-visible:underline-offset-2"
           to="/blog"
         >
           {{ t('blog.allPosts') }} →
