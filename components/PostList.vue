@@ -8,7 +8,7 @@ defineProps<Props>();
 </script>
 
 <template>
-  <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+  <ul class="grid gap-5 min-[560px]:grid-cols-2 min-[760px]:grid-cols-3">
     <li
       v-for="post in posts"
       :key="post.id"

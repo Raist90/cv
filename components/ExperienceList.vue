@@ -8,11 +8,11 @@ defineProps<Props>();
 </script>
 
 <template>
-  <ul class="space-y-8 pb-8">
+  <ul>
     <li
       v-for="experience in experiences"
       :key="experience.name"
-      class="list-none"
+      class="list-none border-t border-zinc-800 pt-[18px] first:border-t-0 first:pt-0 md:pt-[22px]"
     >
       <slot
         name="experience"

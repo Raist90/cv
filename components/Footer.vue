@@ -1,8 +1,22 @@
 <script setup lang="ts">
+function scrollToTop() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+}
 </script>
 
 <template>
-  <footer class="p-2 px-4 border-t border-zinc-700 text-center text-sm text-zinc-300">
-    <p v-text="`Copyright © ${new Date().getFullYear()} Manuel De Toma`" />
+  <footer class="border-t border-zinc-700 text-[9px] uppercase tracking-[.08em] text-zinc-400">
+    <div class="mx-auto flex w-full max-w-[900px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4">
+      <p v-text="`Copyright © ${new Date().getFullYear()} Manuel De Toma`" />
+
+      <button
+        type="button"
+        class="cursor-pointer text-cyan-300 hover:underline hover:underline-offset-2 focus-visible:underline focus-visible:underline-offset-2"
+        @click="scrollToTop"
+      >
+        Back to top ↑
+      </button>
+    </div>
   </footer>
 </template>

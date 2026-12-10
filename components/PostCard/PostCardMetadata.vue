@@ -7,12 +7,12 @@ defineProps<Props>();
 </script>
 
 <template>
-  <div class="flex justify-between gap-x-6 text-xs/loose text-zinc-300 uppercase">
-    <div class="flex flex-wrap gap-2">
+  <div class="flex justify-between gap-x-4 text-[9.5px]/normal tracking-[.07em] text-zinc-400 uppercase">
+    <div class="flex flex-wrap gap-1">
       <span
         v-for="tag in tags"
         :key="tag"
-        class="bg-zinc-900 px-2 group-hover:bg-inherit"
+        class="bg-zinc-900 px-1.5 py-px"
         v-text="tag"
       />
     </div>

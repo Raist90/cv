@@ -40,7 +40,7 @@ const { t } = await useTranslation(locale as Locale);
     </div>
 
     <Section
-      class="lg:w-10/12 mx-auto"
+      class="mx-auto w-full max-w-[900px]"
       :title="t('experience.title')"
     >
       <ExperienceList :experiences>
@@ -51,10 +51,19 @@ const { t } = await useTranslation(locale as Locale);
     </Section>
 
     <Section
-      class="lg:w-10/12 mx-auto"
+      class="mx-auto w-full max-w-[900px]"
       :title="t('blog.latestPosts')"
     >
-      <PostList :posts>
+      <template #aside>
+        <NuxtLink
+          class="ml-auto text-[10px] uppercase tracking-[.1em] text-zinc-400 transition-colors hover:text-cyan-300 focus-visible:underline focus-visible:underline-offset-2"
+          to="/blog"
+        >
+          {{ t('blog.allPosts') }} →
+        </NuxtLink>
+      </template>
+
+      <PostList :posts="posts.slice(0, 3)">
         <template #post="{ post }">
           <PostCard :post />
         </template>
