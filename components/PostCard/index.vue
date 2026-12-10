@@ -9,7 +9,7 @@ const props = defineProps<Props>();
 
 const meta = computed(() => ({
   dateTime: props.post.date,
-  tags: props.post.tags.split(","),
+  tags: props.post.tags.split(",").map(tag => tag.trim()),
 }));
 </script>
 

@@ -12,7 +12,7 @@ defineProps<Props>();
       <span
         v-for="tag in tags"
         :key="tag"
-        class="bg-zinc-900 px-2 py-0.5"
+        class="border border-zinc-700 bg-zinc-900/60 px-2 py-0.5 text-zinc-300 transition-colors group-hover:border-zinc-600 group-hover:text-zinc-200"
         v-text="tag"
       />
     </div>
