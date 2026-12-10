@@ -9,13 +9,13 @@
       >
         <span
           aria-hidden="true"
-          class="block h-px w-[18px] shrink-0 bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.38)]"
+          class="block h-px w-[18px] shrink-0 bg-zinc-700"
         />
         Table of contents
       </p>
     </div>
 
-    <nav class="[&>ul]:space-y-2 [&_li]:text-sm [&_a]:text-cyan-300 p-4 pb-5">
+    <nav class="[&>ul]:space-y-2 [&_li]:text-sm [&_a]:text-zinc-300 [&_a]:transition-colors [&_a:hover]:text-cyan-300 p-4 pb-5">
       <slot />
     </nav>
   </div>
