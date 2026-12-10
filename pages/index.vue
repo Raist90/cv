@@ -24,14 +24,18 @@ const { t } = await useTranslation(locale as Locale);
 
 <template>
   <div class="space-y-12">
-    <div class="relative min-h-75 py-12 border-b border-zinc-700">
+    <div class="relative overflow-hidden border-b border-zinc-700 py-10 md:py-14">
       <img
         :src="banner"
         alt=""
-        class="absolute inset-0 size-full object-cover grayscale opacity-10"
+        aria-hidden="true"
+        class="absolute left-1/2 top-1/2 h-[124%] w-[124%] max-w-none -translate-x-1/2 -translate-y-1/2 scale-[1.04] object-cover opacity-30 saturate-[1.05]"
       />
-      <div class="lg:w-10/12 mx-auto">
-        <Banner class="relative z-10 bg-zinc-950 lg:max-w-2xl border border-zinc-700 p-4" />
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(760px_420px_at_18%_8%,rgba(103,232,249,.10),transparent_62%),linear-gradient(180deg,rgba(9,9,11,.50)_0%,rgba(9,9,11,.72)_55%,#09090b_96%)]"
+      />
+      <div class="relative z-10 mx-auto w-full max-w-[900px]">
+        <Banner />
       </div>
     </div>
 

@@ -3,8 +3,10 @@
     "authorName": "Manuel De Toma",
     "authorRole": "Senior fullstack developer",
     "authorDescription": "Experienced fullstack web developer passionate about building impactful digital solutions that blend creativity with analytical problem-solving.",
-    "authorAdditionalInfo": "Fluent in Italian, English, and Spanish, I thrive in multicultural and collaborative environments.",
-    "authorSkills": "Proficient in TypeScript, Go, and Lua, with experience across the full web development stack."
+    "languagesLabel": "Languages",
+    "languages": "Italian · English · Spanish",
+    "stackLabel": "Stack",
+    "stack": "TypeScript · Go · Lua"
   },
   "blog": {
     "allPosts": "All posts",
