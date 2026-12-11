@@ -2,31 +2,14 @@
 type NavLink = {
   label: string;
   href: string;
+  type: "home" | "route" | "contact";
+  target?: string;
 };
 
 type Props = {
   links: NavLink[];
 };
-const props = defineProps<Props>();
-
-function isExternal(href: string) {
-  return /^(https?:|mailto:)/.test(href);
-}
-
-function isHttp(href: string) {
-  return href.startsWith("http");
-}
-
-const homeLink = computed(() => (
-  props.links.find(link => link.href === "/")
-  ?? { label: "manueldetoma.it", href: "/" }
-));
-const routeLinks = computed(() => (
-  props.links.filter(link => !isExternal(link.href) && link.href !== "/")
-));
-const contactLinks = computed(() => (
-  props.links.filter(link => isExternal(link.href))
-));
+const { links } = defineProps<Props>();
 </script>
 
 <template>
@@ -36,7 +19,9 @@ const contactLinks = computed(() => (
       class="mx-auto flex min-h-13.5 w-full max-w-225 flex-wrap items-center gap-x-6 gap-y-2.5 py-2.5 min-[720px]:flex-nowrap min-[720px]:py-0"
     >
       <NuxtLink
-        :to="homeLink.href"
+        v-for="link in links.filter(link => link.type === 'home')"
+        :key="link.href"
+        :to="link.href"
         class="order-1 inline-flex items-center gap-2.5 focus-visible:underline focus-visible:underline-offset-2"
       >
         <span
@@ -47,16 +32,16 @@ const contactLinks = computed(() => (
         </span>
         <span
           class="text-[11.5px] leading-none text-zinc-50"
-          v-text="homeLink.label"
+          v-text="link.label"
         />
       </NuxtLink>
 
       <ul
-        v-if="routeLinks.length"
+        v-if="links.some(link => link.type === 'route')"
         class="order-3 -mx-4 flex w-[calc(100%+2rem)] items-center gap-5 overflow-x-auto px-4 text-[10px] font-bold uppercase tracking-widest min-[720px]:order-2 min-[720px]:mx-0 min-[720px]:w-auto min-[720px]:overflow-visible min-[720px]:px-0"
       >
         <li
-          v-for="link in routeLinks"
+          v-for="link in links.filter(link => link.type === 'route')"
           :key="link.href"
           class="list-none shrink-0"
         >
@@ -71,16 +56,16 @@ const contactLinks = computed(() => (
 
       <div class="order-2 ml-auto hidden items-center gap-3.5 min-[720px]:order-3 min-[820px]:flex">
         <a
-          v-for="link in contactLinks"
+          v-for="link in links.filter(link => link.type === 'contact')"
           :key="link.href"
           :href="link.href"
-          :target="isHttp(link.href) ? '_blank' : undefined"
+          :target="link.target"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-0.5 text-[9.5px] font-bold uppercase tracking-[.08em] text-zinc-400 transition-colors hover:text-cyan-300 focus-visible:underline focus-visible:underline-offset-2"
         >
           {{ link.label }}
           <Icon
-            v-if="isHttp(link.href)"
+            v-if="link.target === '_blank'"
             name="lucide:arrow-up-right"
             mode="svg"
             aria-hidden="true"

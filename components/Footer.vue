@@ -1,13 +1,15 @@
 <script setup lang="ts">
-type Props = {
-  links?: {
-    label: string;
-    href: string;
-  }[];
+type NavLink = {
+  label: string;
+  href: string;
+  type: "home" | "route" | "contact";
+  target?: string;
 };
-const props = defineProps<Props>();
 
-const contactLinks = computed(() => (props.links || []).filter(link => /^(https?:|mailto:)/.test(link.href)));
+type Props = {
+  links?: NavLink[];
+};
+const { links = [] } = defineProps<Props>();
 
 function scrollToTop() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,11 +24,11 @@ function scrollToTop() {
 
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <a
-          v-for="link in contactLinks"
+          v-for="link in links.filter(link => link.type === 'contact')"
           :key="link.href"
           class="transition-colors hover:text-cyan-300 focus-visible:underline focus-visible:underline-offset-2"
           :href="link.href"
-          :target="link.href.startsWith('http') ? '_blank' : undefined"
+          :target="link.target"
           rel="noopener noreferrer"
           v-text="link.label"
         />

@@ -2,23 +2,30 @@
   "links": [
     {
       "label": "manueldetoma.it",
-      "href": "/"
+      "href": "/",
+      "type": "home"
     },
     {
       "label": "Blog",
-      "href": "/blog"
+      "href": "/blog",
+      "type": "route"
     },
     {
       "label": "GitHub",
-      "href": "https://github.com/Raist90"
+      "href": "https://github.com/Raist90",
+      "type": "contact",
+      "target": "_blank"
     },
     {
       "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/manuel-de-toma/"
+      "href": "https://www.linkedin.com/in/manuel-de-toma/",
+      "type": "contact",
+      "target": "_blank"
     },
     {
       "label": "Email",
-      "href": "mailto:manuel.detoma@gmail.com"
+      "href": "mailto:manuel.detoma@gmail.com",
+      "type": "contact"
     }
   ]
 }

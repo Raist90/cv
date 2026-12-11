@@ -19,7 +19,9 @@ export default defineContentConfig({
         links: z.array(
           z.object({
             label: z.string(),
-            href: z.string().url(),
+            href: z.string(),
+            type: z.enum(["home", "route", "contact"]),
+            target: z.string().optional(),
           }),
         ),
       }),
