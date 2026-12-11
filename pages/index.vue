@@ -16,6 +16,21 @@ const posts = await usePosts();
 const { public: { locale } } = useRuntimeConfig();
 const { t } = await useTranslation(locale as Locale);
 
+const experienceSummary = computed(() => {
+  if (!experiences.length) {
+    return "";
+  }
+
+  const startYear = Math.min(...experiences.map(experience => Number(experience.startDate.slice(0, 4))));
+  const hasCurrent = experiences.some(experience => experience.endDate === "Present");
+  const endYear = hasCurrent
+    ? "now"
+    : Math.max(...experiences.map(experience => Number(experience.endDate.slice(0, 4))));
+  const roleLabel = experiences.length === 1 ? "role" : "roles";
+
+  return `${experiences.length} ${roleLabel} · ${startYear} to ${endYear}`;
+});
+
 // useSeoMeta({
 //   title: t("banner.authorName"),
 //   description: t("banner.authorDescription"),
@@ -43,6 +58,13 @@ const { t } = await useTranslation(locale as Locale);
       class="mx-auto w-full max-w-[900px]"
       :title="t('experience.title')"
     >
+      <template #aside>
+        <span
+          class="ml-auto hidden text-[10px] uppercase tracking-[.08em] text-zinc-400 sm:inline"
+          v-text="experienceSummary"
+        />
+      </template>
+
       <ExperienceList :experiences>
         <template #experience="{ experience }">
           <Experience :experience="experience" />

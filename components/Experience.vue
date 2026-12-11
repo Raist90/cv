@@ -6,50 +6,57 @@ type Props = {
 };
 const props = defineProps<Props>();
 
-const fromToDate = computed(() => [props.experience.startDate.split("-")[0], props.experience.endDate.split("-")[0]].join(" - "));
 const isCurrent = computed(() => props.experience.endDate === "Present");
+const achievements = computed(() => (
+  isCurrent.value
+    ? props.experience.achievements
+    : props.experience.achievements.slice(0, 2)
+));
 </script>
 
 <template>
   <article
-    class="grid w-full grid-cols-1 gap-x-7 gap-y-[10px] pb-[18px] md:grid-cols-[180px_minmax(0,1fr)] md:gap-y-0 md:pb-[22px]"
+    class="min-w-0"
+    :class="{ 'border border-zinc-700 bg-[linear-gradient(180deg,rgba(24,24,27,.58),rgba(9,9,11,.58))] p-4 min-[720px]:p-5': isCurrent }"
   >
-    <header>
+    <div class="flex items-center gap-2.5">
       <h3
-        class="text-[14px] font-bold uppercase leading-tight"
+        class="font-bold uppercase leading-tight tracking-[.04em]"
+        :class="isCurrent ? 'text-[13.5px]' : 'text-[12.5px]'"
         v-text="experience.name"
       />
-      <p
-        class="mt-1 text-[12px] leading-normal text-zinc-400"
-        v-text="experience.role"
-      />
-      <p
-        class="mt-2.5 flex items-center gap-[7px] text-[11.5px] uppercase tracking-[.06em] text-zinc-400"
+      <span
+        v-if="isCurrent"
+        class="ml-auto shrink-0 border border-cyan-300/40 px-1.5 py-px text-[8px] font-bold uppercase tracking-[.12em] text-cyan-300"
       >
-        <span
-          v-if="isCurrent"
-          aria-hidden="true"
-          class="size-[5px] shrink-0 bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,.38)]"
-        />
-        <span v-text="fromToDate" />
-      </p>
-    </header>
-
-    <div>
-      <p
-        class="max-w-[66ch] text-[14px] leading-[1.7] text-zinc-300"
-        v-text="experience.description"
-      />
-
-      <ul class="mt-2.5 grid gap-1.5">
-        <li
-          v-for="(item, index) in experience.achievements"
-          :key="index"
-          class="grid list-none grid-cols-[8px_minmax(0,1fr)] gap-x-1.5 text-[12.5px] leading-[1.6] text-zinc-300 before:text-cyan-300 before:content-['·']"
-        >
-          <span v-text="item" />
-        </li>
-      </ul>
+        current
+      </span>
     </div>
+
+    <p
+      class="mt-[5px] text-[11px] leading-normal text-zinc-400"
+      :class="{ 'min-[720px]:text-[11.5px]': isCurrent }"
+      v-text="experience.role"
+    />
+
+    <p
+      v-if="isCurrent"
+      class="mt-[11px] max-w-[66ch] text-[13px] leading-[1.7] text-zinc-300 min-[720px]:text-[14px]"
+      v-text="experience.description"
+    />
+
+    <ul
+      class="grid gap-1.5"
+      :class="isCurrent ? 'mt-2.5' : 'mt-2 gap-[5px]'"
+    >
+      <li
+        v-for="(item, index) in achievements"
+        :key="index"
+        class="grid list-none grid-cols-[8px_minmax(0,1fr)] gap-x-1.5 leading-[1.6] before:content-['·']"
+        :class="isCurrent ? 'text-[12.5px] text-zinc-300 before:text-cyan-300' : 'text-[12px] text-[#c4c4cc] before:text-zinc-600'"
+      >
+        <span v-text="item" />
+      </li>
+    </ul>
   </article>
 </template>
