@@ -7,6 +7,18 @@
     {
       "label": "Blog",
       "href": "/blog"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/Raist90"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/manuel-de-toma/"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:manuel.detoma@gmail.com"
     }
   ]
 }

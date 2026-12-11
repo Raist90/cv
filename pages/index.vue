@@ -69,5 +69,33 @@ const { t } = await useTranslation(locale as Locale);
         </template>
       </PostList>
     </Section>
+
+    <section
+      aria-labelledby="contact-title"
+      class="mx-auto w-full max-w-[900px]"
+    >
+      <div
+        class="grid gap-5 border border-zinc-700 bg-[linear-gradient(180deg,rgba(24,24,27,.6),rgba(9,9,11,.6))] p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8 md:p-7"
+      >
+        <div>
+          <h2
+            id="contact-title"
+            class="text-xl font-bold leading-tight tracking-[-.025em] md:text-2xl"
+            v-text="t('contact.title')"
+          />
+          <p
+            class="mt-1.5 max-w-[52ch] text-sm text-zinc-400"
+            v-text="t('contact.description')"
+          />
+        </div>
+
+        <a
+          class="justify-self-start border-b border-cyan-300/40 pb-px text-[15px] text-cyan-300 transition-colors hover:border-cyan-300 md:justify-self-end"
+          href="mailto:manuel.detoma@gmail.com"
+        >
+          manuel.detoma@gmail.com
+        </a>
+      </div>
+    </section>
   </div>
 </template>

@@ -37,10 +37,36 @@ const { t } = await useTranslation(locale as Locale);
         class="m-0 max-w-[60ch] text-sm leading-[1.7] text-zinc-300 md:text-[.9rem]"
         v-text="t('banner.authorDescription')"
       />
+      <p
+        class="m-0 mt-2.5 max-w-[60ch] text-sm leading-[1.7] text-zinc-300 md:text-[.9rem]"
+        v-text="t('banner.authorDescriptionSecondary')"
+      />
 
       <dl
         class="mt-3.5 grid grid-cols-1 gap-x-[22px] gap-y-2 border-t border-zinc-800 min-[480px]:grid-cols-2 min-[480px]:gap-y-0 md:mt-auto"
       >
+        <div class="pt-[9px]">
+          <dt
+            class="mb-[3px] text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400"
+            v-text="t('banner.locationLabel')"
+          />
+          <dd
+            class="m-0 text-[12px] leading-normal text-zinc-300 md:text-[12.5px]"
+            v-text="t('banner.location')"
+          />
+        </div>
+
+        <div class="pt-[9px]">
+          <dt
+            class="mb-[3px] text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400"
+            v-text="t('banner.stackLabel')"
+          />
+          <dd
+            class="m-0 text-[12px] leading-normal text-zinc-300 md:text-[12.5px]"
+            v-text="t('banner.stack')"
+          />
+        </div>
+
         <div class="pt-[9px]">
           <dt
             class="mb-[3px] text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400"
@@ -55,14 +81,38 @@ const { t } = await useTranslation(locale as Locale);
         <div class="pt-[9px]">
           <dt
             class="mb-[3px] text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400"
-            v-text="t('banner.stackLabel')"
+            v-text="t('banner.availabilityLabel')"
           />
           <dd
-            class="m-0 text-[12px] leading-normal text-zinc-300 md:text-[12.5px]"
-            v-text="t('banner.stack')"
+            class="m-0 text-[12px] leading-normal text-cyan-300 md:text-[12.5px]"
+            v-text="t('banner.availability')"
           />
         </div>
       </dl>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a
+          class="inline-flex items-center gap-2 border border-cyan-300 bg-cyan-300 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.1em] text-zinc-950 transition-colors hover:bg-cyan-200"
+          href="mailto:manuel.detoma@gmail.com"
+          v-text="t('banner.contactEmail')"
+        />
+        <a
+          class="inline-flex items-center gap-2 border border-zinc-700 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.1em] text-zinc-200 transition-colors hover:border-cyan-300 hover:text-cyan-300"
+          href="https://github.com/Raist90"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ t('banner.contactGithub') }} ↗
+        </a>
+        <a
+          class="inline-flex items-center gap-2 border border-zinc-700 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.1em] text-zinc-200 transition-colors hover:border-cyan-300 hover:text-cyan-300"
+          href="https://www.linkedin.com/in/manuel-de-toma/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ t('banner.contactLinkedin') }} ↗
+        </a>
+      </div>
     </div>
   </section>
 </template>

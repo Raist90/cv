@@ -20,6 +20,6 @@ const { data: navigation } = await useAsyncData("navigation", () => {
       </div>
     </div>
 
-    <Footer />
+    <Footer :links="navigation?.links" />
   </main>
 </template>
