@@ -102,7 +102,7 @@ const { t } = await useTranslation(locale as Locale);
           target="_blank"
           rel="noopener noreferrer"
         >
-          {{ t('banner.contactGithub') }} ↗
+          {{ t('banner.contactGithub') }}
         </a>
         <a
           class="inline-flex items-center gap-2 border border-zinc-700 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.1em] text-zinc-200 transition-colors hover:border-cyan-300 hover:text-cyan-300"
@@ -110,7 +110,7 @@ const { t } = await useTranslation(locale as Locale);
           target="_blank"
           rel="noopener noreferrer"
         >
-          {{ t('banner.contactLinkedin') }} ↗
+          {{ t('banner.contactLinkedin') }}
         </a>
       </div>
     </div>
