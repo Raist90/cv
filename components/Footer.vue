@@ -7,9 +7,9 @@ type NavLink = {
 };
 
 type Props = {
-  links?: NavLink[];
+  links: NavLink[];
 };
-const { links = [] } = defineProps<Props>();
+const { links } = defineProps<Props>();
 
 function scrollToTop() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
