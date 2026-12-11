@@ -77,9 +77,16 @@ const contactLinks = computed(() => (
           :href="link.href"
           :target="isHttp(link.href) ? '_blank' : undefined"
           rel="noopener noreferrer"
-          class="text-[9.5px] font-bold uppercase tracking-[.08em] text-zinc-400 transition-colors hover:text-cyan-300 focus-visible:underline focus-visible:underline-offset-2"
+          class="inline-flex items-center gap-0.5 text-[9.5px] font-bold uppercase tracking-[.08em] text-zinc-400 transition-colors hover:text-cyan-300 focus-visible:underline focus-visible:underline-offset-2"
         >
           {{ link.label }}
+          <Icon
+            v-if="isHttp(link.href)"
+            name="lucide:arrow-up-right"
+            mode="svg"
+            aria-hidden="true"
+            class="size-2.5 shrink-0 text-zinc-600"
+          />
         </a>
       </div>
     </nav>
