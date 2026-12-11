@@ -5,13 +5,13 @@
     "authorDescription": "Ten years building e-commerce and internal tools, mostly in TypeScript. Currently at WeRoad, where I design GraphQL APIs and ship Nuxt front ends.",
     "authorDescriptionSecondary": "I care about the parts that outlive the sprint: schema design, tests, and tooling the team keeps using after I move on.",
     "locationLabel": "Based in",
-    "location": "Italy · remote only",
+    "location": "Italy",
     "languagesLabel": "Languages",
     "languages": "Italian · English · Spanish",
     "stackLabel": "Stack",
     "stack": "TypeScript · Vue/Nuxt · React/Next · GraphQL",
     "availabilityLabel": "Open to",
-    "availability": "Senior fullstack roles, remote only",
+    "availability": "Senior fullstack roles",
     "contactEmail": "Email me",
     "contactGithub": "GitHub",
     "contactLinkedin": "LinkedIn"
@@ -27,7 +27,7 @@
   },
   "contact": {
     "title": "Open to senior fullstack roles.",
-    "description": "Remote only. The fastest way to reach me is email.",
+    "description": "The fastest way to reach me is email.",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn"
