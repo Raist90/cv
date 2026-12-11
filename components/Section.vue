@@ -16,18 +16,18 @@ const id = useId();
     >
       <span
         aria-hidden="true"
-        class="h-px w-[18px] shrink-0 bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.38)]"
+        class="h-px w-4.5 shrink-0 bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.38)]"
       />
       <h2
         :id="id"
-        class="text-2xl font-bold leading-tight tracking-[-.025em]"
+        class="text-2xl/tight font-bold tracking-tight"
         v-text="title"
       />
 
       <slot name="aside" />
     </header>
 
-    <div class="mt-[18px]">
+    <div class="mt-4.5">
       <slot />
     </div>
   </section>

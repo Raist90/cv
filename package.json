@@ -23,5 +23,8 @@
     "tailwindcss": "^4.2.1",
     "vue": "^3.5.30",
     "vue-router": "^5.0.3"
+  },
+  "devDependencies": {
+    "eslint-plugin-better-tailwindcss": "^4.12.0"
   }
 }

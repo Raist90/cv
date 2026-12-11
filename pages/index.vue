@@ -44,18 +44,18 @@ const experienceSummary = computed(() => {
         :src="banner"
         alt=""
         aria-hidden="true"
-        class="absolute left-1/2 top-1/2 h-[124%] w-[124%] max-w-none -translate-x-1/2 -translate-y-1/2 scale-[1.04] object-cover opacity-30 saturate-[1.05]"
+        class="absolute left-1/2 top-1/2 size-[124%] max-w-none -translate-1/2 scale-[1.04] object-cover opacity-30 saturate-[1.05]"
       />
       <div
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(760px_420px_at_18%_8%,rgba(103,232,249,.10),transparent_62%),linear-gradient(180deg,rgba(9,9,11,.50)_0%,rgba(9,9,11,.72)_55%,#09090b_96%)]"
       />
-      <div class="relative z-10 mx-auto w-full max-w-[900px]">
+      <div class="relative z-10 mx-auto w-full max-w-225">
         <Banner />
       </div>
     </div>
 
     <Section
-      class="mx-auto w-full max-w-[900px]"
+      class="mx-auto w-full max-w-225"
       :title="t('experience.title')"
     >
       <template #aside>
@@ -73,7 +73,7 @@ const experienceSummary = computed(() => {
     </Section>
 
     <Section
-      class="mx-auto w-full max-w-[900px]"
+      class="mx-auto w-full max-w-225"
       :title="t('blog.latestPosts')"
     >
       <template #aside>
@@ -94,7 +94,7 @@ const experienceSummary = computed(() => {
 
     <section
       aria-labelledby="contact-title"
-      class="mx-auto w-full max-w-[900px]"
+      class="mx-auto w-full max-w-225"
     >
       <div
         class="grid gap-5 border border-zinc-700 bg-[linear-gradient(180deg,rgba(24,24,27,.6),rgba(9,9,11,.6))] p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8 md:p-7"
@@ -102,7 +102,7 @@ const experienceSummary = computed(() => {
         <div>
           <h2
             id="contact-title"
-            class="text-xl font-bold leading-tight tracking-[-.025em] md:text-2xl"
+            class="text-xl/tight font-bold tracking-tight md:text-2xl"
             v-text="t('contact.title')"
           />
           <p

@@ -33,7 +33,7 @@ const contactLinks = computed(() => (
   <header class="sticky top-0 z-100 w-full border-b border-zinc-700 bg-zinc-950/80 px-4 backdrop-blur-md lg:px-0">
     <nav
       aria-label="Main"
-      class="mx-auto flex min-h-[54px] w-full max-w-[900px] flex-wrap items-center gap-x-6 gap-y-2.5 py-2.5 min-[720px]:flex-nowrap min-[720px]:py-0"
+      class="mx-auto flex min-h-13.5 w-full max-w-225 flex-wrap items-center gap-x-6 gap-y-2.5 py-2.5 min-[720px]:flex-nowrap min-[720px]:py-0"
     >
       <NuxtLink
         :to="homeLink.href"
@@ -41,7 +41,7 @@ const contactLinks = computed(() => (
       >
         <span
           aria-hidden="true"
-          class="grid size-[18px] shrink-0 place-items-center bg-cyan-300 text-[8px] font-extrabold tracking-[.02em] text-zinc-950"
+          class="grid size-4.5 shrink-0 place-items-center bg-cyan-300 text-[8px] font-extrabold tracking-[.02em] text-zinc-950"
         >
           MD
         </span>
@@ -53,7 +53,7 @@ const contactLinks = computed(() => (
 
       <ul
         v-if="routeLinks.length"
-        class="order-3 -mx-4 flex w-[calc(100%+2rem)] items-center gap-5 overflow-x-auto px-4 text-[10px] font-bold uppercase tracking-[.1em] min-[720px]:order-2 min-[720px]:mx-0 min-[720px]:w-auto min-[720px]:overflow-visible min-[720px]:px-0"
+        class="order-3 -mx-4 flex w-[calc(100%+2rem)] items-center gap-5 overflow-x-auto px-4 text-[10px] font-bold uppercase tracking-widest min-[720px]:order-2 min-[720px]:mx-0 min-[720px]:w-auto min-[720px]:overflow-visible min-[720px]:px-0"
       >
         <li
           v-for="link in routeLinks"

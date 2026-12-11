@@ -34,20 +34,20 @@ const achievements = computed(() => (
     </div>
 
     <p
-      class="mt-[5px] text-[11px] leading-normal text-zinc-400"
+      class="mt-1.25 text-[11px] leading-normal text-zinc-400"
       :class="{ 'min-[720px]:text-[11.5px]': isCurrent }"
       v-text="experience.role"
     />
 
     <p
       v-if="isCurrent"
-      class="mt-[11px] max-w-[66ch] text-[13px] leading-[1.7] text-zinc-300 min-[720px]:text-[14px]"
+      class="mt-2.75 max-w-[66ch] text-[13px] leading-[1.7] text-zinc-300 min-[720px]:text-[14px]"
       v-text="experience.description"
     />
 
     <ul
       class="grid gap-1.5"
-      :class="isCurrent ? 'mt-2.5' : 'mt-2 gap-[5px]'"
+      :class="isCurrent ? 'mt-2.5' : 'mt-2 gap-1.25'"
     >
       <li
         v-for="(item, index) in achievements"

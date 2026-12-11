@@ -13,7 +13,7 @@ const { t } = await useTranslation(locale as Locale);
 
 <template>
   <Section
-    class="mx-auto mt-12 w-full max-w-[900px]"
+    class="mx-auto mt-12 w-full max-w-225"
     :title="t('blog.allPosts')"
   >
     <PostList

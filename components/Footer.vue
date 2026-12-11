@@ -17,7 +17,7 @@ function scrollToTop() {
 
 <template>
   <footer class="border-t border-zinc-700 text-[11px] uppercase tracking-[.06em] text-zinc-400">
-    <div class="mx-auto flex w-full max-w-[900px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4">
+    <div class="mx-auto flex w-full max-w-225 flex-wrap items-center justify-between gap-x-4 gap-y-2 p-4">
       <p v-text="`Copyright © ${new Date().getFullYear()} Manuel De Toma`" />
 
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">

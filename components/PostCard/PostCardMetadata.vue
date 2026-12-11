@@ -7,7 +7,7 @@ defineProps<Props>();
 </script>
 
 <template>
-  <div class="flex justify-between gap-x-4 text-[11px]/normal tracking-[.05em] text-zinc-400 uppercase">
+  <div class="flex justify-between gap-x-4 text-[11px]/normal tracking-wider text-zinc-400 uppercase">
     <div class="flex flex-wrap gap-1">
       <span
         v-for="tag in tags"
