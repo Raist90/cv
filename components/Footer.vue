@@ -2,7 +2,7 @@
 type NavLink = {
   label: string;
   href: string;
-  type: "home" | "route" | "contact";
+  type?: "route" | "contact";
   target?: string;
 };
 

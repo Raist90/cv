@@ -20,7 +20,7 @@ export default defineContentConfig({
           z.object({
             label: z.string(),
             href: z.string(),
-            type: z.enum(["home", "route", "contact"]),
+            type: z.enum(["route", "contact"]).optional(),
             target: z.string().optional(),
           }),
         ),

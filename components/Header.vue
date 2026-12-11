@@ -2,7 +2,7 @@
 type NavLink = {
   label: string;
   href: string;
-  type: "home" | "route" | "contact";
+  type?: "route" | "contact";
   target?: string;
 };
 
@@ -19,7 +19,7 @@ const { links } = defineProps<Props>();
       class="mx-auto flex min-h-13.5 w-full max-w-225 flex-wrap items-center gap-x-6 gap-y-2.5 py-2.5 min-[720px]:flex-nowrap min-[720px]:py-0"
     >
       <NuxtLink
-        v-for="link in links.filter(link => link.type === 'home')"
+        v-for="link in links.filter(link => link.href === '/')"
         :key="link.href"
         :to="link.href"
         class="order-1 inline-flex items-center gap-2.5 focus-visible:underline focus-visible:underline-offset-2"
