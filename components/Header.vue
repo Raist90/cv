@@ -62,8 +62,7 @@ const contactLinks = computed(() => (
         >
           <NuxtLink
             :to="link.href"
-            class="text-zinc-300 transition-colors hover:text-zinc-50 focus-visible:underline focus-visible:underline-offset-2"
-            activeClass="nav-active"
+            class="text-zinc-300 transition-colors hover:text-zinc-50 focus-visible:underline focus-visible:underline-offset-2 [&.router-link-active]:text-zinc-50 [&.router-link-active]:before:mr-1.5 [&.router-link-active]:before:inline-block [&.router-link-active]:before:size-1 [&.router-link-active]:before:align-middle [&.router-link-active]:before:bg-cyan-300 [&.router-link-active]:before:shadow-[0_0_8px_rgba(103,232,249,0.38)]"
           >
             {{ link.label }}
           </NuxtLink>
@@ -92,20 +91,3 @@ const contactLinks = computed(() => (
     </nav>
   </header>
 </template>
-
-<style scoped>
-.nav-active {
-  color: #fafafa;
-}
-
-.nav-active::before {
-  content: "";
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin-right: 6px;
-  vertical-align: middle;
-  background: #67e8f9;
-  box-shadow: 0 0 8px rgba(103, 232, 249, .38);
-}
-</style>

@@ -19,11 +19,11 @@ function isCurrent(experience: Experience) {
 </script>
 
 <template>
-  <ol class="timeline list-none">
+  <ol class="list-none">
     <li
       v-for="experience in experiences"
       :key="experience.name"
-      class="tl-item grid list-none grid-cols-[16px_minmax(0,1fr)] gap-x-3 border-b border-zinc-800 py-4 first:pt-2.5 last:border-b-0 last:pb-0 min-[720px]:grid-cols-[108px_26px_minmax(0,1fr)] min-[720px]:gap-x-3.5 min-[720px]:py-5 min-[720px]:first:pt-3.5"
+      class="group grid list-none grid-cols-[16px_minmax(0,1fr)] gap-x-3 border-b border-zinc-800 py-4 first:pt-2.5 last:border-b-0 last:pb-0 min-[720px]:grid-cols-[108px_26px_minmax(0,1fr)] min-[720px]:gap-x-3.5 min-[720px]:py-5 min-[720px]:first:pt-3.5"
     >
       <div class="col-start-2 row-start-2 min-w-0 min-[720px]:col-start-3 min-[720px]:row-start-1">
         <slot
@@ -40,7 +40,7 @@ function isCurrent(experience: Experience) {
 
       <span
         aria-hidden="true"
-        class="tl-axis relative col-start-1 row-start-1 row-span-2 min-[720px]:col-start-2 min-[720px]:row-start-1"
+        class="relative col-start-1 row-start-1 row-span-2 before:absolute before:inset-y-0 before:left-1/2 before:w-px before:translate-x-[-0.5px] before:bg-zinc-700 before:opacity-75 group-first:before:top-1 group-last:before:bottom-auto group-last:before:h-1 min-[720px]:col-start-2 min-[720px]:row-start-1 min-[720px]:group-first:before:top-5.5 min-[720px]:group-last:before:h-5.5"
       >
         <i
           v-if="isCurrent(experience)"
@@ -54,36 +54,3 @@ function isCurrent(experience: Experience) {
     </li>
   </ol>
 </template>
-
-<style scoped>
-.tl-axis::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: #3f3f46;
-  opacity: .75;
-  transform: translateX(-.5px);
-}
-
-.tl-item:first-child .tl-axis::before {
-  top: 4px;
-}
-
-.tl-item:last-child .tl-axis::before {
-  bottom: auto;
-  height: 4px;
-}
-
-@media (min-width: 720px) {
-  .tl-item:first-child .tl-axis::before {
-    top: 22px;
-  }
-
-  .tl-item:last-child .tl-axis::before {
-    height: 22px;
-  }
-}
-</style>
