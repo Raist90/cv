@@ -1,10 +1,5 @@
 <script setup lang="ts">
-type NavLink = {
-  label: string;
-  href: string;
-  type?: "route" | "contact";
-  target?: string;
-};
+import type { NavLink } from "~/composables/useNavigation";
 
 type Props = {
   links: NavLink[];

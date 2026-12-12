@@ -2,6 +2,7 @@
 import Footer from "~/components/Footer.vue";
 import Header from "~/components/Header.vue";
 
+// The `"navigation"` key is read by `useNavigation()`, keep it stable.
 const { data: navigation } = await useAsyncData("navigation", () => {
   return queryCollection("navigation").first();
 });

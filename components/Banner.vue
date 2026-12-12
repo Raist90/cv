@@ -1,9 +1,34 @@
 <script setup lang="ts">
 import me from "~/public/me.jpg";
 import { type Locale, useTranslation } from "~/composables/useTranslation";
+import type { NavLink } from "~/composables/useNavigation";
+
+const { links } = defineProps<{ links: NavLink[] }>();
 
 const { public: { locale } } = useRuntimeConfig();
 const { t } = await useTranslation(locale as Locale);
+
+function isEmail(link: NavLink) {
+  return link.href.startsWith("mailto:");
+}
+
+const contactLabelKeys = {
+  Email: "banner.contactEmail",
+  GitHub: "banner.contactGithub",
+  LinkedIn: "banner.contactLinkedin",
+} as const;
+
+type ContactLabel = keyof typeof contactLabelKeys;
+
+function contactLabel(link: NavLink) {
+  return link.label in contactLabelKeys
+    ? t(contactLabelKeys[link.label as ContactLabel])
+    : link.label;
+}
+
+const contacts = computed(() => links
+  .filter(link => link.type === "contact")
+  .sort((a, b) => Number(isEmail(b)) - Number(isEmail(a))));
 </script>
 
 <template>
@@ -92,32 +117,19 @@ const { t } = await useTranslation(locale as Locale);
 
       <div class="mt-4 flex flex-wrap gap-2">
         <a
-          class="inline-flex items-center gap-2 border border-cyan-300 bg-cyan-300 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-950 transition-colors hover:bg-cyan-200"
-          href="mailto:manuel.detoma@gmail.com"
-          v-text="t('banner.contactEmail')"
-        />
-        <a
-          class="inline-flex items-center gap-2 border border-zinc-700 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-200 transition-colors hover:border-cyan-300 hover:text-cyan-300"
-          href="https://github.com/Raist90"
-          target="_blank"
-          rel="noopener noreferrer"
+          v-for="link in contacts"
+          :key="link.href"
+          class="inline-flex items-center gap-2 border px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest transition-colors"
+          :class="isEmail(link)
+            ? 'border-cyan-300 bg-cyan-300 text-zinc-950 hover:bg-cyan-200'
+            : 'border-zinc-700 text-zinc-200 hover:border-cyan-300 hover:text-cyan-300'"
+          :href="link.href"
+          :target="link.target"
+          :rel="link.target ? 'noopener noreferrer' : undefined"
         >
-          {{ t('banner.contactGithub') }}
+          {{ contactLabel(link) }}
           <Icon
-            name="lucide:arrow-up-right"
-            mode="svg"
-            aria-hidden="true"
-            class="size-3 shrink-0 opacity-60"
-          />
-        </a>
-        <a
-          class="inline-flex items-center gap-2 border border-zinc-700 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-200 transition-colors hover:border-cyan-300 hover:text-cyan-300"
-          href="https://www.linkedin.com/in/manuel-de-toma/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {{ t('banner.contactLinkedin') }}
-          <Icon
+            v-if="link.target === '_blank'"
             name="lucide:arrow-up-right"
             mode="svg"
             aria-hidden="true"

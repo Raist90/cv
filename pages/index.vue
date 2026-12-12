@@ -8,10 +8,12 @@ import Section from "~/components/Section.vue";
 import { usePosts } from "~/composables/usePosts";
 import { type Locale, useTranslation } from "~/composables/useTranslation";
 import { useExperiences } from "~/composables/useExperiences";
+import { useNavigation } from "~/composables/useNavigation";
 import banner from "~/public/banner.jpg";
 
 const experiences = await useExperiences();
 const posts = await usePosts();
+const links = useNavigation();
 
 const { public: { locale } } = useRuntimeConfig();
 const { t } = await useTranslation(locale as Locale);
@@ -50,7 +52,7 @@ const experienceSummary = computed(() => {
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(760px_420px_at_18%_8%,rgba(103,232,249,.10),transparent_62%),linear-gradient(180deg,rgba(9,9,11,.50)_0%,rgba(9,9,11,.72)_55%,#09090b_96%)]"
       />
       <div class="relative z-10 mx-auto w-full max-w-225">
-        <Banner />
+        <Banner :links />
       </div>
     </div>
 
