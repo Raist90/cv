@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["content.config.ts"],
+  "ignore": ["components/content/*.vue"],
+  "ignoreDependencies": ["vue", "vue-router"]
+}
