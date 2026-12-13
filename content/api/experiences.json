@@ -5,7 +5,7 @@
       "role": "Senior Fullstack Developer",
       "startDate": "2024-09",
       "endDate": "Present",
-      "description": "Driving the end-to-end development of innovative web applications and internal tools in a high-energy environment. Leading the design and oversight of robust GraphQL and REST APIs, while building engaging, user-centric front-end interfaces to deliver scalable, business-critical solutions.",
+      "description": "Most of my job is deciding what the product is before anyone writes code. I sit with stakeholders and designers, talk through the shape of a feature, then build it myself. I have taken products from that first sketch to live in a few months and stayed with them as usage grew into the thousands. Technically that means NestJS services, GraphQL and REST APIs, Nuxt frontends.",
       "technologies": [
         "HTML",
         "CSS",
@@ -20,9 +20,10 @@
         "Zod"
       ],
       "achievements": [
-        "Collaborated with product and design teams to enhance user engagement, leading to increased revenue.",
-        "Improved code reliability and reduced production bugs by developing integration and end-to-end testing with Vitest and Playwright.",
-        "Enhanced developer and user experience by migrating legacy projects to the latest versions of Nuxt and Tailwind."
+        "Build on both sides of the stack, from PostgreSQL schema and RabbitMQ events through to the interface customers use.",
+        "Coordinate releases that go out across six or seven microservices at once, backed by unit, integration, and end-to-end coverage, and keep them uneventful.",
+        "Took a product area from an empty repository to live, then stayed on it as usage grew.",
+        "Own the tracking layer as well, so product decisions can be measured after release."
       ]
     },
     {
@@ -30,11 +31,11 @@
       "role": "Senior Fullstack Developer",
       "startDate": "2023-01",
       "endDate": "2024-09",
-      "description": "Led the development and maintenance of B2C and B2B e-commerce solutions using a diverse range of frontend technologies. Delivered high-quality user experiences, contributed to internal tools and projects, and mentored junior developers to foster team growth.",
+      "description": "Worked directly with stakeholders and designers on six e-commerce sites, inside a company that leaned frontend. I was the one on the team who took the APIs, the commerce layer and the CMS that my teammates' interfaces ran on.",
       "achievements": [
-        "Improved e-commerce user experience with UI/UX enhancements.",
-        "Designed and implemented a monorepo for 6 e-commerce sites, enhancing deployment efficiency.",
-        "Provided mentorship to junior developers to foster their development and team collaboration."
+        "Built the six sites on a Turborepo monorepo, with shared packages for tracking, testing, and the utilities every site would otherwise duplicate.",
+        "Brought TypeScript and Tailwind into a stack that had neither, and made them the default for everything the team shipped after.",
+        "Mentored the junior developers on the team through their first production work."
       ],
       "technologies": [
         "HTML",
@@ -43,10 +44,12 @@
         "Typescript",
         "React",
         "Next",
+        "Turborepo",
         "Tailwind",
         "Sass",
         "MySQL",
         "WordPress",
+        "Sanity",
         "Git",
         "Zod",
         "Trpc",
@@ -60,7 +63,7 @@
       "role": "Senior Fullstack Developer",
       "startDate": "2018-05",
       "endDate": "2022-12",
-      "description": "Designed and delivered a wide range of websites and landing pages using diverse technologies, while developing marketing automations and campaigns to support business objectives. Collaborated with technical teams, business analysts, and external stakeholders to ensure successful project outcomes across the full development stack.",
+      "description": "Nearly five years of client work, dozens of sites and landing pages, most of them with a business goal attached instead of a specification. I sat with the client to decide what was worth building and what to cut, then delivered the whole thing: the site, the tracking that said whether it worked, and the automations that kept running after launch.",
       "technologies": [
         "HTML",
         "CSS",
@@ -80,9 +83,9 @@
         "GraphQL"
       ],
       "achievements": [
-        "Successfully completed various client projects within specified timelines, leading to high customer satisfaction.",
-        "Created marketing automations to facilitate business expansion.",
-        "Upgraded outdated websites to contemporary technologies, optimizing upkeep and progress."
+        "Built and launched the sites on campaign deadlines, which is where I learned to scope something before agreeing to it.",
+        "Set up the tracking and marketing automations behind each launch, so the client could see what the site did for the business and follow up on the people it brought in.",
+        "Moved aging client sites onto current stacks once the old build became the thing holding the project back."
       ]
     },
     {
@@ -90,7 +93,7 @@
       "role": "Frontend Developer",
       "startDate": "2016-02",
       "endDate": "2018-04",
-      "description": "Launched my career as a Frontend Developer by designing, prototyping, and building websites with HTML, CSS, and various JavaScript and CSS libraries and preprocessors. Collaborated closely with Backend developers and UX designers to deliver engaging digital experiences.",
+      "description": "Where I learned the craft the long way: two years of plain HTML, CSS, and JavaScript, plus whatever library or preprocessor each project happened to come with. I worked beside the backend developers and the designers on every project, which is how I ended up comfortable on both sides of that conversation.",
       "technologies": [
         "HTML",
         "CSS",
@@ -103,9 +106,9 @@
         "WordPress"
       ],
       "achievements": [
-        "Built and launched multiple responsive websites for diverse clients.",
-        "Collaborated with UX designers to enhance user engagement.",
-        "Streamlined front-end workflows to improve development efficiency."
+        "Built responsive sites for client after client, back when that meant writing the layout yourself instead of picking the one a framework ships with.",
+        "Worked from design files and backend APIs on the same project, which is where I learned that asking early costs less than guessing.",
+        "Got the CSS habits and the accessibility ones from projects that had no design system to hide behind."
       ]
     }
   ]

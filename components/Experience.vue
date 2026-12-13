@@ -40,8 +40,10 @@ const achievements = computed(() => (
     />
 
     <p
-      v-if="isCurrent"
-      class="mt-2.75 max-w-[66ch] text-[13px] leading-[1.7] text-zinc-300 min-[720px]:text-[14px]"
+      class="max-w-[66ch]"
+      :class="isCurrent
+        ? 'mt-2.75 text-[13px] leading-[1.7] text-zinc-300 min-[720px]:text-[14px]'
+        : 'mt-2 text-[12px] leading-[1.65] text-zinc-400 min-[720px]:text-[12.5px]'"
       v-text="experience.description"
     />
 
