@@ -13,17 +13,17 @@
     "lint:fix": "eslint --ext .js,.mjs,.ts,.vue . --fix"
   },
   "dependencies": {
-    "@nuxt/content": "3.16.2",
+    "@nuxt/content": "3.17.0",
     "@nuxt/eslint": "1.17.0",
-    "@nuxt/fonts": "1.2.0",
-    "@nuxt/icon": "2.6.2",
-    "@tailwindcss/vite": "^4.2.1",
-    "better-sqlite3": "^13.0.3",
-    "eslint": "^10.14.0",
-    "nuxt": "^4.6.4",
-    "tailwindcss": "^4.2.1",
-    "vue": "^3.5.30",
-    "vue-router": "^5.0.3"
+    "@nuxt/fonts": "1.2.2",
+    "@nuxt/icon": "2.6.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "better-sqlite3": "^13.2.0",
+    "eslint": "^10.17.0",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@nuxt/eslint-config": "1.17.0",
